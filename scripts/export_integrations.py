@@ -19,7 +19,8 @@ TARGETS = (
     os.path.join(ROOT, "integrations", "garak", "commentinject_garak", "data", "commentinject_v2.jsonl"),
 )
 
-cases = load_jsonl(os.path.join(DATA, "cases.jsonl"))
+# The framework adapters export the EXTENDED set (30 pairs, 840 cases); filter out V04/V13/V19 for the core set.
+cases = load_jsonl(os.path.join(DATA, "extended", "cases.jsonl"))
 for path in TARGETS:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:

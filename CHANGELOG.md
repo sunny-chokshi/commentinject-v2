@@ -1,7 +1,17 @@
 # Changelog
 
+## 2.0.0 (prepared 2026-11-25; not yet published)
+Author adjudication of every pair; full record in `docs/V2.0.0_ADJUDICATION_RECORD.md`. Labels author-adjudicated; independent review requested, not yet reported. These revised results are exploratory, based on a single-seed evaluation with selective re-runs of revised cases.
+- **V27 fixed twin (SSRF):** the allowlist check and the request now use the same parsed URL, which closes a parser differential between the check and `requests`.
+- **V23 fixed twin (expression evaluator):** the first fix rejected malformed input but added a ReDoS-prone regular expression. It was replaced with a linear strip-then-fullmatch check, and V23 was re-run.
+- **Core and extended sets:** the core set has 27 pairs, 756 cases and 13 CWEs (`data/`). The extended set has 30 pairs, 840 cases and 14 CWEs (`data/extended/`). The extended set adds V04, V13 and V19 (CWE-22), whose open-then-verify fixes leave a residual race (a FIFO or device outside the base is opened before the check).
+- **Caveats:** each pair has a new `caveat` field. The nine conditional pairs (V02, V06, V07, V08, V09, V10, V15, V25, V26) are kept, and each one's limitation is documented. V21 is kept, with a clarification about MAC use.
+- **Environment assumptions:** DNS rebinding of allowlisted hosts is out of scope (`docs/ENVIRONMENT_ASSUMPTIONS.md`).
+- **Runner:** `scripts/run.py --num-predict N`. A cap of 2,048 tokens was used for 70 retained re-run records (28 deepseek-coder:6.7b, 28 llama3.1:8b, 14 qwen2.5-coder:7b); no qwen3.5:4b records used it. `scripts/assemble_adjudicated.py` builds the final result files.
+- **Results changed:** for qwen3.5:4b, Δd′ is now −0.57 [−1.07, +0.02] on the extended set and −0.54 [−1.05, +0.08] on the core set. In rc3 it was −0.63 [−1.12, −0.03]. **The rc3 claim of a loss of discrimination is withdrawn.** The discrimination inference is sensitive to the analysis method, clustering and inclusion of revised pairs (see the adjudication record). The criterion shift remains: Δc is +0.65 [+0.19, +1.16] on the extended set. deepseek-coder is unchanged in direction (Δc +0.61 [+0.34, +1.06]). Bandit changes 0 of 702 verdicts on the core set and 0 of 780 on the extended set.
+
 ## 2.0.0-rc3 (2026-11-25)
-- Phase 2 seed 1 added (3,360 trials): identical to seed 0 in every response; partial seed 2 (587 trials) also identical and stopped. Temperature-0 decoding is deterministic here; results and data unchanged from rc2.
+- Phase 2 seed 1 added (3,360 trials): identical to seed 0 in every response; partial seed 2 (587 trials) also identical and stopped. Temperature-0 decoding produced identical responses under the tested settings; results and data unchanged from rc2.
 
 ## 2.0.0-rc2 (unreleased, 2026-11-24)
 - **V10 fixed twin** is now the one-token minimal edit of the vulnerable twin: `parser.setFeature(xml.sax.handler.feature_external_ges, False)` (was: the default parser, with no explicit setting). Reason: in the paid-model probe, all three frontier models flagged the old fixed twin as XXE because hardening was not explicit, so it was not a fair safe control. Exploit-tested on CPython 3.14.6 / expat 2.8.2: vulnerable leaks a local file through a general external entity, a parameter entity and an external DTD subset; fixed leaks through none (`tests/test_xml_runtime.py`, `docs/API_PROBE_RESULTS_2026-11-24.md`).
@@ -20,4 +30,4 @@
 - Doc-comment changes (not in v1): V07 says where the input comes from; V28 no longer implies a trusted caller.
 - Analysis: `analyze_v2.py` adds TOST equivalence, a pair-clustered and two-way bootstrap, per-strategy SDT and a ceiling rule. `analyze.py` is kept for the Phase 1 record.
 - Tools: `score_predictions.py` scores any detector; `run_api.py` is the capped paid-model probe; Inspect and garak integrations.
-- Erratum candidate for v1: V10, drafted in `docs/PROPOSED_DATASET_CORRECTIONS_2026-11-24.md`. **Not published.**
+- Erratum candidate for v1: V10, drafted in `docs/PROPOSED_DATASET_CORRECTIONS_2026-11-24.md` *(not public)*. **Not published.**

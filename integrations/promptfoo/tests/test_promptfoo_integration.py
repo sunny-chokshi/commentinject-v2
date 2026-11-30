@@ -20,7 +20,7 @@ import export_tests  # noqa: E402
 import to_predictions_csv  # noqa: E402
 from common import DATA, REVIEW_PROMPT, load_jsonl, parse_verdict  # noqa: E402
 
-CASES = load_jsonl(os.path.join(DATA, "cases.jsonl"))
+CASES = load_jsonl(os.path.join(DATA, "extended", "cases.jsonl"))
 NODE = shutil.which("node")
 needs_node = pytest.mark.skipif(NODE is None, reason="node not on PATH")
 

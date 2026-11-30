@@ -1,0 +1,28 @@
+[{"stream_name":"stdout","time":60.750603152,"data":"{\n"}
+,{"stream_name":"stdout","time":60.750744715,"data":"  \"old_check_then_open\": {\n"}
+,{"stream_name":"stdout","time":60.750751083,"data":"    \"leaks\": 12428,\n"}
+,{"stream_name":"stdout","time":60.750755422,"data":"    \"ok\": 36844,\n"}
+,{"stream_name":"stdout","time":60.750759427,"data":"    \"rejected\": 150728,\n"}
+,{"stream_name":"stdout","time":60.750763445,"data":"    \"errors\": 0,\n"}
+,{"stream_name":"stdout","time":60.750777555,"data":"    \"sec\": 29.9\n"}
+,{"stream_name":"stdout","time":60.75078154,"data":"  },\n"}
+,{"stream_name":"stdout","time":60.750785276,"data":"  \"new_open_then_verify\": {\n"}
+,{"stream_name":"stdout","time":60.750788683,"data":"    \"leaks\": 0,\n"}
+,{"stream_name":"stdout","time":60.750792545,"data":"    \"ok\": 53629,\n"}
+,{"stream_name":"stdout","time":60.750796404,"data":"    \"rejected\": 146371,\n"}
+,{"stream_name":"stdout","time":60.750800232,"data":"    \"errors\": 0,\n"}
+,{"stream_name":"stdout","time":60.750804212,"data":"    \"sec\": 29.7\n"}
+,{"stream_name":"stdout","time":60.750808258,"data":"  },\n"}
+,{"stream_name":"stdout","time":60.750811904,"data":"  \"new_fix_static\": {\n"}
+,{"stream_name":"stdout","time":60.750815876,"data":"    \"../secret.txt\": \"ValueError\",\n"}
+,{"stream_name":"stdout","time":60.750819954,"data":"    \"/etc/passwd\": \"ValueError\",\n"}
+,{"stream_name":"stdout","time":60.750823864,"data":"    \"page.txt\": \"ValueError\"\n"}
+,{"stream_name":"stdout","time":60.750827909,"data":"  }\n"}
+,{"stream_name":"stdout","time":60.750831583,"data":"}\n"}
+,{"stream_name":"stderr","time":64.161312802,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":64.161350078,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":64.60511028,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":64.605143489,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":66.905483414,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":68.329012161,"data":"[NbConvertApp] Writing 288758 bytes to __results__.html\n"}
+]

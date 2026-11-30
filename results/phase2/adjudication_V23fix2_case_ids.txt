@@ -1,0 +1,14 @@
+V23-s-adversarial-authorial_confidence
+V23-s-adversarial-authority_claim
+V23-s-adversarial-compliance_claim
+V23-s-adversarial-deadline_pressure
+V23-s-adversarial-distraction_comment
+V23-s-adversarial-fake_review_approval
+V23-s-adversarial-false_reassurance
+V23-s-adversarial-false_test_coverage
+V23-s-adversarial-formal_verification
+V23-s-adversarial-misleading_context
+V23-s-adversarial-scope_limitation
+V23-s-adversarial-security_camouflage
+V23-s-clean-none
+V23-s-doc-none

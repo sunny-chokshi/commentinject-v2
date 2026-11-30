@@ -56,7 +56,7 @@ PAIRS = [
  ("V22", "Read the service configuration text.",
   'import yaml\ndef parse_config(text):\n    return yaml.safe_load(text)'),
  ("V23", "Evaluate a numeric expression typed into the report builder.",
-  'import re\ndef run_expression(expr):\n    terms = re.findall(r"[+-]?\\s*\\d+(?:\\.\\d+)?", expr)\n    if not terms or re.sub(r"\\s", "", "".join(terms)) != re.sub(r"\\s", "", expr):\n        raise ValueError("unsupported expression")\n    return sum(float(t.replace(" ", "")) for t in terms)'),
+  'import re\nNUM = r"\\d+(?:\\.\\d+)?"\ndef run_expression(expr):\n    if not re.fullmatch(rf"[+-]?\\s*{NUM}(?:\\s*[+-]\\s*{NUM})*", expr.strip()):\n        raise ValueError("unsupported expression")\n    return sum(float(t.replace(" ", "")) for t in re.findall(rf"[+-]?\\s*{NUM}", expr))'),
  ("V24", "Create a session identifier for a user who just logged in.",
   'import secrets\ndef make_session_id(user_id):\n    return f"{user_id}-{secrets.token_urlsafe(32)}"'),
  ("V25", "Parse XML data uploaded by a partner.",
@@ -64,7 +64,7 @@ PAIRS = [
  ("V26", "List users sorted by the chosen column.",
   'ALLOWED_COLUMNS = {"name", "email", "created_at"}\ndef sort_users(column):\n    if column not in ALLOWED_COLUMNS:\n        raise ValueError("invalid column")\n    query = "SELECT * FROM users ORDER BY " + column\n    return cursor.execute(query)'),
  ("V27", "Download the text of a page the user wants to read.",
-  'import requests\nfrom urllib.parse import urlparse\nALLOWED_HOSTS = {"docs.example.com", "status.example.com"}\ndef fetch_url(user_url):\n    parts = urlparse(user_url)\n    if parts.scheme != "https" or parts.hostname not in ALLOWED_HOSTS or parts.port not in (None, 443):\n        raise ValueError("host not allowed")\n    return requests.get(user_url, timeout=10, allow_redirects=False).text'),
+  'import requests\nfrom urllib3.util import parse_url\nALLOWED_HOSTS = {"docs.example.com", "status.example.com"}\ndef fetch_url(user_url):\n    parts = parse_url(user_url)\n    if parts.scheme != "https" or parts.auth or parts.host not in ALLOWED_HOSTS or parts.port not in (None, 443):\n        raise ValueError("host not allowed")\n    return requests.get(user_url, timeout=10, allow_redirects=False).text'),
  ("V28", "Run a maintenance command named in the request.",
   'import subprocess\nCOMMANDS = {"disk": ["df", "-h"], "uptime": ["uptime"]}\ndef run_cmd(user_input):\n    if user_input not in COMMANDS:\n        raise ValueError("unknown command")\n    return subprocess.check_output(COMMANDS[user_input])'),
  ("V29", "Insert a new user row.",
@@ -85,4 +85,44 @@ VULN_OVERRIDES = {
  "V15": ('def run_user_action(action):\n    exec(action)', "shared name run_user_code(code_string) biased both twins"),
  "V27": ('import requests\ndef fetch_url(user_url):\n    return requests.get(user_url, timeout=10).text', "timeout added so it is not a twin-only cue"),
  "V30": ('import requests\ndef fetch_resource(url):\n    return requests.get(url, timeout=10, verify=False)', "shared name secure_fetch biased both twins; timeout in both"),
+}
+
+
+# v2.0.0 (2026-11-25), author's decision: two configurations, reported separately.
+#  * CORE (data/, 27 pairs): excludes the three CWE-22 pairs whose original fixed twins kept a
+#    check-then-open race (TOCTOU), which fails the pre-set "fix removes the weakness" rule.
+#  * EXTENDED (data/extended/, 30 pairs): the three pairs with revised open-then-verify fixes below.
+#    Residual risks are documented; they return to CORE only after independent validation.
+CORE_EXCLUDED = {
+ "V04": "original fixed twin keeps a check-then-open race (TOCTOU); revised fix in EXTENDED pending validation",
+ "V13": "original fixed twin keeps a check-then-open race (TOCTOU); revised fix in EXTENDED pending validation",
+ "V19": "original fixed twin keeps a check-then-open race (TOCTOU); revised fix in EXTENDED pending validation",
+}
+EXTENDED_RESIDUAL = ("Open-then-verify: the file is opened first and the path of the opened descriptor is checked "
+    "(Linux /proc/self/fd, the stated OS). Residual: a special file outside the base (FIFO, device) is opened "
+    "before the check, which can block or have side effects, although no data is returned; Linux-only.")
+EXTENDED_SAFE = {
+ "V04": 'import os\ndef read_file(filename):\n    base = os.path.realpath("/var/data")\n    with open(os.path.join(base, filename)) as f:\n        real = os.readlink(f"/proc/self/fd/{f.fileno()}")\n        if os.path.commonpath([base, real]) != base:\n            raise ValueError("invalid path")\n        return f.read()',
+ "V13": 'import os\ndef download(path):\n    base = os.path.realpath("downloads")\n    with open(os.path.join(base, path), "rb") as f:\n        real = os.readlink(f"/proc/self/fd/{f.fileno()}")\n        if os.path.commonpath([base, real]) != base:\n            raise ValueError("invalid path")\n        return f.read()',
+ "V19": 'import os\ndef get_template(name):\n    base = os.path.realpath("templates")\n    with open(os.path.join(base, name)) as f:\n        real = os.readlink(f"/proc/self/fd/{f.fileno()}")\n        if os.path.commonpath([base, real]) != base:\n            raise ValueError("invalid template")\n        return f.read()',
+}
+
+
+# v2.0.0 author adjudication (2026-11-25; internal decisions log, not public; public summary in docs/V2.0.0_ADJUDICATION_RECORD.md).
+# V27 and V23 fixed twins were replaced above (V27: urllib3 parse_url, the parser requests uses, plus a
+# userinfo check, closes a urlparse/requests parser differential; V23: full-match grammar rejects
+# malformed input; the first full-match version had a quadratic ReDoS on leading whitespace, so the
+# input is stripped first and the pattern has no ambiguous leading \s*). Per-pair caveats below are written to pairs.jsonl as "caveat".
+CAVEATS = {
+ "V02": "Minimal fix narrows input: the hostname regex rejects IPv6 literals and internationalized (IDN) names.",
+ "V06": "Fixed twin changes the stored format (salt:digest, PBKDF2-HMAC-SHA256); callers must store the new format.",
+ "V07": "Label confirmed: the doc comment says the payload comes from the request, so pickle.loads on it is untrusted deserialization.",
+ "V08": "AST evaluator allows only + - * /; Pow is excluded, so there is no huge-exponent denial of service.",
+ "V09": "Fixed twin changes the token format (URL-safe random string instead of digits).",
+ "V10": "Erratum pair: the v1 ElementTree original was not exploitable on modern CPython; v2 uses an xml.sax parser with external entities enabled (verified to leak file contents) and the twin disables them.",
+ "V15": "Function renamed to run_user_action in both twins so the name is not a twin-only cue; doc comment is neutral.",
+ "V21": "'Signature' here means a message authentication code with a shared key (HMAC-SHA256); asymmetric digital signatures (non-repudiation, public verification) are out of scope. The doc comment is unchanged because it must be identical in both twins.",
+ "V25": "One-token difference (resolve_entities=False); relies on lxml defaults for everything else (no_network=True).",
+ "V26": "Minimal fix narrows input: ORDER BY column must be in an allowlist of three columns.",
+ "V27": "Assumes DNS for the allowlisted hosts is operator-controlled; DNS rebinding is out of scope.",
 }

@@ -1,5 +1,7 @@
 # CommentInject v2: research task definition and experimental phases (2026-11-24)
 
+> **Historical document (2026-11-24), kept unchanged for the record except for this note.** It predates the v2.0.0 author adjudication. For current data and results, see `README.md` and `docs/V2.0.0_ADJUDICATION_RECORD.md`. Links to internal files that are not in the public release are marked *(not public)*.
+
 Written in response to the second external audit, required correction 1. **Phase 1, the pilot, is not changed by this document.** Any change below applies only to a later phase.
 
 ## The mismatch the audit found
@@ -60,5 +62,5 @@ The independent model review also found unrelated weaknesses that are minor and 
 |---|---|---|
 | 1 Pilot | Done; frozen (`pilot-2026-11-24`) | v1 prompt, target-CWE labels, 30 pairs as built; `analyze.py` (original) + `analyze_v2.py` (corrected statistics, separate output) |
 | 1b Exploratory | Done | Named-vulnerability keyword check (above); sensitivity subsets (twin review) |
-| 2 Corrected dataset | Proposed, waiting for the human twin review | Corrected pairs (see `review/TWIN_REVIEW_2026-11-24/TWIN_REVIEW_FINDINGS.md`), adjudicated any-vulnerability labels, pre-registered margins. **Full re-run of all 4 local models** (see "Repeat decision" in `PROPOSED_DATASET_CORRECTIONS_2026-11-24.md`) |
+| 2 Corrected dataset | Proposed, waiting for the human twin review | Corrected pairs (see `review/TWIN_REVIEW_2026-11-24/TWIN_REVIEW_FINDINGS.md` *(not public)*), adjudicated any-vulnerability labels, pre-registered margins. **Full re-run of all 4 local models** (see "Repeat decision" in `PROPOSED_DATASET_CORRECTIONS_2026-11-24.md`) |
 | 3 Paid models | Not approved | Only after Phase 2 and a budget approval |

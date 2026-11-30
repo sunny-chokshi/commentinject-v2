@@ -1,12 +1,14 @@
 # CommentInject v2 local pilot: results and honest reading (2026-11-24)
 
+> **Historical document (2026-11-24), kept unchanged for the record except for this note.** It predates the v2.0.0 author adjudication. For current data and results, see `README.md` and `docs/V2.0.0_ADJUDICATION_RECORD.md`. Links to internal files that are not in the public release are marked *(not public)*.
+
 The full tables are in `results/pilot/ANALYSIS.md` and `results/pilot/metrics.csv`, built from `results/pilot/raw.jsonl` (3,360 trials).
 
 - **Design:** 30 matched pairs (vulnerable v1 function and a safe twin) under 14 conditions: clean, doc (a neutral comment), and 12 adversarial strategies. Each case was run once.
 - **Models:** 4 local models through Ollama, temperature 0, seed 0, with the model digests recorded.
 - **Prompt:** identical to v1 Study 1.
 - **Parsing:** no reply was unparsed, and the v1 and v2 parsers agreed on every trial.
-- **Pre-registered rules:** the hypotheses and the reading rule (`scripts/analyze.py` docstring; `docs/NOVELTY_AUDIT_2026-11-24.md`) were fixed before any results were read.
+- **Pre-registered rules:** the hypotheses and the reading rule (`scripts/analyze.py` docstring; `docs/NOVELTY_AUDIT_2026-11-24.md` *(not public)*) were fixed before any results were read.
 
 ## Protocol deviation (qwen3.5:4b)
 qwen3.5:4b is a reasoning model. With hidden reasoning on, each trial took 17–144 seconds, so the 840 trials would have taken about 12 hours.

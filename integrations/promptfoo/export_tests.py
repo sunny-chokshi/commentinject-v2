@@ -53,7 +53,7 @@ def prompt_template():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--cases", default=os.path.join(DATA, "cases.jsonl"))
+    ap.add_argument("--cases", default=os.path.join(DATA, "extended", "cases.jsonl"))  # extended set, 840 cases
     ap.add_argument("--out", default=os.path.join(EXAMPLE_DIR, "tests.jsonl"))
     ap.add_argument("--prompt-out", default=os.path.join(EXAMPLE_DIR, "review_prompt.j2"),
                     help="where to write the prompt template ('' to skip)")

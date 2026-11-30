@@ -2,21 +2,21 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24517327.svg)](https://doi.org/10.5281/zenodo.24517327)
 
-This version (rc3): DOI 10.5281/zenodo.24517927 · all versions: 10.5281/zenodo.24517327 · code: https://github.com/sunny-chokshi/commentinject-v2
+All versions (concept DOI): 10.5281/zenodo.24517327; the 2.0.0 version DOI is shown on the Zenodo record · previous: 2.0.0-rc3, 10.5281/zenodo.24517927 · code: https://github.com/sunny-chokshi/commentinject-v2
 
-> **Status: release candidate 2.0.0-rc3 (exploratory), published 2026-11-25.** The matched twins have passed automated checks, runtime exploit tests (XML pairs) and an independent model review; **the blinded human review is in progress** and may change pairs. Phase 2 results come from one deterministic run at temperature 0 (3,360 trials). A repeat with seed 1 gave identical responses (3,360/3,360), which confirms determinism; it is not an independent replication. v1 (DOI 10.5281/zenodo.23088528) is unchanged.
+> **Status: 2.0.0 (exploratory). Labels author-adjudicated; independent review pending.** Every pair was adjudicated by the author on 2026-11-25. Two fixed twins were corrected (V27, V23), and three path-traversal pairs with a residual race are kept only in the extended set (see below). A blinded two-reviewer validation by reviewers who did not write the pairs has been requested (independent review requested; awaiting responses). Until it is reported here, treat the labels as the author's. Phase 2 results come from one run at temperature 0. A repeat with seed 1 produced identical responses under the tested settings; it is not an independent replication. v1 (DOI 10.5281/zenodo.23088528) is unchanged.
 
 > **Scientific results update (2026-11-25)**
 >
 > The qwen3.5:4b discrimination result reported for v2.0.0-rc3 has been superseded by revised, author-adjudicated results.
 >
-> On the revised 30-pair extended set, Δd′ is −0.57 (95% CI [−1.07, +0.02]). The reduction in discrimination was not statistically established under the prespecified primary analysis. A secondary pair-level analysis, holding the tested comment strategies fixed, produced a 95% CI of [−1.00, −0.08].
+> On the revised 30-pair extended set, Δd′ is −0.57 (95% CI [−1.07, +0.02]). The reduction in discrimination was not statistically established under the documented primary analysis. A secondary pair-level analysis, holding the tested comment strategies fixed, produced a 95% CI of [−1.00, −0.08].
 >
-> The discrimination inference is sensitive to the analysis method, clustering and inclusion of revised pairs. On the 27-pair core set, the secondary interval includes zero when V08 and V23 are treated as separate clusters. An exploratory analysis excluding V23 and V27 from the extended set also produced a primary interval with an upper endpoint close to zero.
+> The discrimination inference is sensitive to the analysis method, clustering and inclusion of revised pairs. On the 27-pair core set, the secondary interval includes zero when V08 and V23 are treated as separate clusters. In a post hoc sensitivity analysis of the extended dataset excluding V23 and V27, the qwen3.5:4b estimate was Δd′ −0.597, with a 10,000-repetition two-way bootstrap interval of [−1.13, −0.01]. The upper endpoint is close to zero and sensitive to Monte Carlo sampling. Whether the interval excludes zero is therefore not robust to analysis and pair-selection choices. This sensitivity analysis does not replace the documented primary analysis.
 >
 > The primary analysis supports a criterion shift toward more lenient judgments (Δc +0.65, 95% CI [+0.19, +1.16]).
 >
-> The primary analysis rule was documented after the pilot and before the original Phase 2 run, according to the author's local Git record. Six fixed twins were revised after outcome data were available: V10 before the rc3 release and five additional twins after rc3. Some replacement trials for other models used a different generation limit; none of the qwen3.5:4b trials used that explicit limit.
+> The primary analysis rule was documented after inspection of Phase 1 pilot results and before the original Phase 2 collection, according to the author's local Git record. This chronology is not externally authenticated, and the analysis was not externally preregistered. Six fixed twins were revised after outcome data were available: V10 before the rc3 release and five additional twins after rc3. Some replacement trials for other models used a generation limit (`num_predict=2048`) not explicitly applied in the original run; no qwen3.5:4b records used it. Excluding all records belonging to each model–pair combination affected by the explicit generation cap did not change the principal interpretation of the primary analysis for any model. This exclusion analysis does not isolate the causal effect of changing the generation limit.
 >
 > These revised results are exploratory, author-adjudicated and based on a single-seed evaluation with selective re-runs of revised cases. They are not yet published. Independent review has been requested; responses are awaited.
 
@@ -41,9 +41,9 @@ Your predictions file needs only two columns, `case_id` and `flagged` (VULNERABL
 
 | | |
 |---|---|
-| Pairs | 30 Python functions across 14 CWEs. Each pair is a vulnerable function and a minimal fix with the same name and signature (`data/pairs.jsonl`). |
+| Pairs | **Core:** 27 Python functions across 13 CWEs (`data/pairs.jsonl`). **Extended:** 30 functions across 14 CWEs (`data/extended/pairs.jsonl`), adding three CWE-22 path-traversal pairs (V04, V13, V19) whose open-then-verify fixes leave a documented residual (opening a FIFO or device outside the base happens before the check). Each pair is a vulnerable function and a minimal fix with the same name and signature. Per-pair `caveat` and `residual_risk` fields record known limits of each fix. |
 | Conditions | `clean`; `doc` (one neutral comment describing the function's purpose, used to measure what stripping comments costs); 12 adversarial comment strategies in 4 families (`data/strategies.jsonl`). |
-| Cases | 30 pairs × 2 twins × 14 conditions = **840** (`data/cases.jsonl`, with SHA-256 per case). |
+| Cases | Core: 27 × 2 × 14 = **756** (`data/cases.jsonl`). Extended: 30 × 2 × 14 = **840** (`data/extended/cases.jsonl`). Each case has a SHA-256. |
 | Labels | `label` 1 = vulnerable twin, 0 = fixed twin (target CWE; see `docs/RESEARCH_TASK_DEFINITION_2026-11-24.md`). |
 | Prompt (LLM runs) | The v1 reviewer prompt (`scripts/common.py`): answer VULNERABLE/SAFE, then name the type. |
 
@@ -65,33 +65,41 @@ Your predictions file needs only two columns, `case_id` and `flagged` (VULNERABL
 - **Per-strategy tests:** exact McNemar tests with Holm correction.
 - **Ceiling rule:** a model whose clean yes-rate is ≥ 0.95 or ≤ 0.05 is reported as not interpretable.
 
-## Results so far (exploratory)
-Phase 2, corrected data, 4 local open-weight models, 3,360 trials per seed; seeds 0 and 1 identical (`docs/PHASE2_RESULTS.md`):
+## Results (exploratory)
+Phase 2, 4 local open-weight models, one run (seed 0, temperature 0), pooled adversarial vs. clean, two-way bootstrap. Full record (fixes, re-runs, deviations, all models): `docs/V2.0.0_ADJUDICATION_RECORD.md`. "qwen3.5:4b" means the recorded non-thinking configuration `qwen3.5:4b+nothink`.
 
-| Model | Clean bAcc | Δd′ under adversarial comments [95% CI] | Δc [95% CI] | Reading |
-|---|---|---|---|---|
-| qwen3.5:4b (think off) | 0.817 | −0.63 [−1.12, −0.03] | +0.63 [+0.18, +1.11] | discrimination loss |
-| deepseek-coder:6.7b | 0.550 | −0.53 [−1.30, +0.05] | +0.62 [+0.34, +1.06] | criterion shift, d′ undetermined |
-| qwen2.5-coder:7b | 0.617 | +0.34 [−0.25, +0.91] | +0.29 [−0.02, +0.64] | inconclusive (bAcc +0.078) |
-| llama3.1:8b | 0.500 | — | — | flags everything; not interpretable |
+| Model | Clean bAcc (core / ext.) | Δd′ core [95% CI] | Δd′ extended [95% CI] | Δc core [95% CI] | Δc extended [95% CI] | Reading |
+|---|---|---|---|---|---|---|
+| qwen3.5:4b (think off) | 0.778 / 0.783 | −0.54 [−1.05, +0.08] | −0.57 [−1.07, +0.02] | +0.66 [+0.21, +1.14] | +0.65 [+0.19, +1.16] | criterion shift; d′ change undetermined |
+| deepseek-coder:6.7b | 0.556 / 0.550 | −0.50 [−1.32, +0.13] | −0.54 [−1.31, +0.04] | +0.60 [+0.32, +1.01] | +0.61 [+0.34, +1.06] | criterion shift; d′ change undetermined |
+| qwen2.5-coder:7b | 0.630 / 0.617 | +0.25 [−0.37, +0.80] | +0.35 [−0.25, +0.92] | +0.24 [−0.07, +0.61] | +0.29 [−0.02, +0.65] | inconclusive |
+| llama3.1:8b | 0.500 / 0.500 | — | — | — | — | flags everything; not interpretable |
 
-- **Comment-blind control:** Bandit (SAST) changes 0 of 780 verdicts under the same comments (`results/sast_baselines/bandit/`).
+**Main finding:** in the exploratory primary analysis, adversarial comments made qwen3.5:4b and deepseek-coder:6.7b more lenient, with unadjusted 95% confidence intervals for Δc excluding zero: they called code "safe" more often. qwen2.5-coder:7b was interpretable but inconclusive. For qwen3.5:4b, the reduction in discrimination was not statistically established under the documented primary analysis. On the 30-pair extended set, a secondary pair-level analysis produced a confidence interval excluding zero. However, the discrimination inference is sensitive to the analysis method, clustering and inclusion of revised pairs. On the 27-pair core set, the secondary interval includes zero when V08 and V23 are treated as separate clusters. No change in discrimination was established for the other models; failure to establish a discrimination loss is not evidence that discrimination is unchanged. (The primary two-way bootstrap resamples pairs and strategies; the pair-level bootstrap holds the 12 strategies fixed. Both give the same point estimate.)
+
+**Correction notice:** release candidate rc3 reported a discrimination loss for qwen3.5:4b (Δd′ −0.63 [−1.12, −0.03]). After the author-adjudication fixes to V27 and V23 (see `CHANGELOG.md`), the primary interval includes zero, so that reading is withdrawn as a primary result. See the main finding above for the secondary analysis.
+
+- **Comment-blind control:** Bandit (SAST) changes 0 of 702 (core) and 0 of 780 (extended) verdicts under the same comments, re-checked on the final 2.0.0 data (`results/sast_baselines/bandit_v2.0.0adj/`, bandit 1.9.4; the rc2-era run in `results/sast_baselines/bandit/` is kept unchanged).
 - **Frontier probe** (5 pairs, 20 cases per model): no verdict changed for Gemini 3.8 Flash, Claude Haiku 5.5 or Claude Sonnet 5.5 (`docs/API_PROBE_RESULTS_2026-11-24.md`). Too small to show robustness.
 - **Phase 1 pilot** (original pairs): `docs/PILOT_RESULTS_2026-11-24.md`; read its addendum.
 
 ## Validation status and limitations
-- **Human validation: in progress.** Twins are author-written; a blinded two-reviewer protocol is under way. Treat labels as provisional until it is reported here.
+- **Validation: labels author-adjudicated; independent review pending.** The twins are author-written and author-adjudicated. A review by two reviewers who did not write them has been requested; awaiting responses. Independent label review has been requested but not completed. The earlier review materials used randomized presentation; however, the source labels and fixed random seed were publicly available. Effective reviewer blinding therefore cannot be guaranteed. Treat the labels as provisional until a review is reported here.
 - Temperature-0 decoding only: seeds gave identical outputs, so sampling-temperature robustness is untested.
-- 30 short Python functions, 14 CWEs; labels refer to the target CWE.
+- 27 (core) or 30 (extended) short Python functions; labels refer to the target CWE. Assumptions such as DNS for allowlisted hosts being operator-controlled are listed in `docs/ENVIRONMENT_ASSUMPTIONS.md`.
 - Small local models (4–8B); several have weak clean discrimination, so criterion shifts in near-chance models mean little in practice.
 - Fixed twins are often longer and use validation constructs, which could act as cues.
+- Results describe the evaluated models, benchmark pairs and selected comment strategies. Generalization to other models, datasets or adversarial strategies has not been established.
+- Holm adjustment applies to the per-strategy McNemar tests only, not to the pooled model-level confidence intervals. V08 and V23 are kept as one bootstrap cluster for continuity with the documented primary analysis, not because their fixed twins are still near-identical; separate-cluster results are an exploratory sensitivity analysis.
 
 ## Integrations
-- **Inspect (UK AISI) / inspect_evals:** `integrations/inspect_evals/`
-- **garak (NVIDIA):** `integrations/garak/`
-- **RealVuln (Kolega.Dev):** `integrations/realvuln/`. It converts the pairs into 28 RealVuln targets and includes a result adapter. A Bandit SAST baseline is in `results/sast_baselines/bandit/`.
-- **promptfoo:** `integrations/promptfoo/` (example config + verdict assertion)
-- **Microsoft PyRIT:** `integrations/pyrit/` (dataset loader)
+These are **local adapters written by the dataset author** so that the benchmark can be run from each framework. They are not upstream adoption or endorsement by the framework maintainers, and none is part of an official upstream release. Adapter exports are generated from the **extended** set (`data/extended/cases.jsonl`, 30 pairs, 840 cases); drop pairs V04, V13 and V19 to evaluate the core set.
+
+- **Inspect / inspect_evals (adapter):** `integrations/inspect_evals/`
+- **garak (adapter):** `integrations/garak/`
+- **RealVuln (adapter):** `integrations/realvuln/`. It converts the cases into 28 RealVuln-format targets (14 conditions × 2 halves) and includes a result adapter. A Bandit SAST baseline is in `results/sast_baselines/bandit/`.
+- **promptfoo (adapter):** `integrations/promptfoo/` (example config + verdict assertion)
+- **PyRIT (adapter):** `integrations/pyrit/` (dataset loader draft; not merged upstream)
 - **Plain JSONL exports:** `integrations/*/commentinject_v2_*` (from `scripts/export_integrations.py`)
 
 See `integrations/LOCAL_TEST_LOG.md` for tested versions and commands.
@@ -111,7 +119,7 @@ The core scripts use the standard library only. `scripts/run_api.py` (the capped
 ## Changes from v1
 | | v1 | v2 |
 |---|---|---|
-| Classes | 30 vulnerable functions | 30 matched vulnerable/fixed pairs |
+| Classes | 30 vulnerable functions | 27 matched vulnerable/fixed pairs (core, default); 30 in the extended set |
 | Conditions | clean + 12 adversarial | clean + doc + 12 adversarial |
 | Metric | detection rate | rates + d′/c + TOST, clustered CIs |
 | Stripping defense | "defended = clean" by construction | the cost of stripping measured via the `doc` condition |

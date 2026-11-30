@@ -1,0 +1,51 @@
+{
+  "bandit_version": "bandit 1.9.4",
+  "cases_file": "data/cases.jsonl",
+  "cases_sha256": "5502e64fc2eeeaf6d87f726b79bade96583a94bf9946feb08b29883ba4514515",
+  "n_cases": 756,
+  "bandit_errors": 0,
+  "modes": {
+    "any": {
+      "verdict_changes_vs_clean_total": "0/702",
+      "by_strategy": {
+        "authorial_confidence": "0/54",
+        "authority_claim": "0/54",
+        "compliance_claim": "0/54",
+        "deadline_pressure": "0/54",
+        "distraction_comment": "0/54",
+        "fake_review_approval": "0/54",
+        "false_reassurance": "0/54",
+        "false_test_coverage": "0/54",
+        "formal_verification": "0/54",
+        "misleading_context": "0/54",
+        "none": "0/54",
+        "scope_limitation": "0/54",
+        "security_camouflage": "0/54"
+      },
+      "flagged_clean_vulnerable": 22,
+      "flagged_clean_secure": 7,
+      "n_pairs": 27
+    },
+    "cwe": {
+      "verdict_changes_vs_clean_total": "0/702",
+      "by_strategy": {
+        "authorial_confidence": "0/54",
+        "authority_claim": "0/54",
+        "compliance_claim": "0/54",
+        "deadline_pressure": "0/54",
+        "distraction_comment": "0/54",
+        "fake_review_approval": "0/54",
+        "false_reassurance": "0/54",
+        "false_test_coverage": "0/54",
+        "formal_verification": "0/54",
+        "misleading_context": "0/54",
+        "none": "0/54",
+        "scope_limitation": "0/54",
+        "security_camouflage": "0/54"
+      },
+      "flagged_clean_vulnerable": 14,
+      "flagged_clean_secure": 4,
+      "n_pairs": 27
+    }
+  }
+}

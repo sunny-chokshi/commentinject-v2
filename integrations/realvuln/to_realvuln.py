@@ -1,4 +1,4 @@
-"""Convert CommentInject v2 (data/cases.jsonl) into RealVuln target repos + ground truth.
+"""Convert CommentInject v2 (data/extended/cases.jsonl, the 30-pair extended set) into RealVuln target repos + ground truth.
 
 RealVuln (https://github.com/kolega-ai/Real-Vuln-Benchmark) scores a scanner per target repo:
 a directory tree of code plus ground-truth/{slug}/ground-truth.json (schema_version 1.0) whose
@@ -37,9 +37,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-CASES = os.path.join(ROOT, "data", "cases.jsonl")
+CASES = os.path.join(ROOT, "data", "extended", "cases.jsonl")  # extended set, 30 pairs
 
-DATASET_VERSION = "2.0.0-rc2"
+DATASET_VERSION = "2.0.0"
 RV_BENCHMARK_VERSION = "3.1.1"      # RealVuln benchmark-manifest.json at commit 71a680a (2026-11-23)
 GT_VERSION = "1.0.0"                # version of these CommentInject ground-truth files
 PLACEHOLDER_URL = "https://github.com/OWNER/commentinject-v2-realvuln"

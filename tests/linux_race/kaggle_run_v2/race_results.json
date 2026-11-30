@@ -1,0 +1,21 @@
+{
+  "old_check_then_open": {
+    "leaks": 17425,
+    "ok": 36240,
+    "rejected": 146335,
+    "errors": 0,
+    "sec": 31.1
+  },
+  "new_open_then_verify": {
+    "leaks": 0,
+    "ok": 60111,
+    "rejected": 139889,
+    "errors": 0,
+    "sec": 32.2
+  },
+  "new_fix_static": {
+    "../secret.txt": "ValueError",
+    "/etc/passwd": "ValueError",
+    "page.txt": "inside"
+  }
+}

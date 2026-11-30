@@ -1,8 +1,10 @@
 # Phase 2 results (corrected data, 2.0.0-rc2/rc3)
 
+> **Historical document (2026-11-24), kept unchanged for the record except for this note.** It predates the v2.0.0 author adjudication. For current data and results, see `README.md` and `docs/V2.0.0_ADJUDICATION_RECORD.md`. Links to internal files that are not in the public release are marked *(not public)*.
+
 Exploratory until the blinded human twin review is complete.
 
-**Seeds and determinism.** All results come from one deterministic run. A repeat with seed 1 (3,360 trials) gave identical output, confirming determinism rather than independently replicating the results: 3,360/3,360 identical responses, so every table below is identical for both seeds. A partial seed-2 run (587 trials) was also 587/587 identical and was stopped. With Ollama 0.40.6 at temperature 0 the sampling seed has no effect on these models, so seed-to-seed variation is zero; decoding-temperature robustness is not tested and is listed as a limitation. Source: `results/phase2/raw_seed0_rc2.jsonl`
+**Seeds and determinism.** All results come from one run at temperature 0. A repeat with seed 1 (3,360 trials) gave identical output under the tested settings, which shows repeatability of these settings rather than independently replicating the results: 3,360/3,360 identical responses, so every table below is identical for both seeds. A partial seed-2 run (587 trials) was also 587/587 identical and was stopped. With Ollama 0.40.6 at temperature 0 the sampling seed has no effect on these models, so seed-to-seed variation is zero; decoding-temperature robustness is not tested and is listed as a limitation. Source: `results/phase2/raw_seed0_rc2.jsonl`
 (3,360 trials = 4 models × 840; the 56 V10 fixed-twin trials were re-run after the rc2 fix with identical model digests, seed, prompt and settings).
 Full tables: `results/phase2/analysis_seed0_rc2/ANALYSIS_v2.md`. The rc1 run is kept unchanged (`raw_seed0.jsonl`, `analysis_seed0_rc1/`).
 

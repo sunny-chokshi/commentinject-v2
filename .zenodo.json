@@ -1,11 +1,32 @@
 {
   "title": "CommentInject v2: matched-pair benchmark of adversarial code comments against LLM vulnerability detectors",
   "upload_type": "dataset",
-  "version": "2.0.0-rc3",
-  "description": "Release candidate (exploratory). 30 matched pairs of vulnerable and minimally fixed Python functions (14 CWEs) under 14 comment conditions (clean, a neutral doc comment, and 12 adversarial strategies): 840 cases. Reports TPR/FPR, balanced accuracy and signal-detection d-prime and criterion shifts with pair-clustered bootstrap intervals and TOST equivalence, so that a detector that loses discrimination can be told apart from one that only becomes less willing to flag. Includes Phase 2 seed-0 results on four local open-weight models, a comment-blind SAST control (Bandit), a 5-pair frontier-model probe, a scorer for any detector, and local integrations for Inspect/inspect_evals, garak, promptfoo, Microsoft PyRIT and RealVuln. Human blinded review of the twins is in progress and may change pairs. Code: MIT; data: CC-BY-4.0.",
-  "creators": [{"name": "Chokshi, Sunny", "affiliation": "University of the Cumberlands", "orcid": "0009-0003-4738-7759"}],
-  "keywords": ["adversarial comment injection", "prompt injection", "vulnerability detection", "large language models", "code security", "benchmark", "signal detection theory", "CWE"],
+  "version": "2.0.0",
+  "description": "Exploratory release; labels author-adjudicated, independent review requested and not yet reported. Matched pairs of vulnerable and minimally fixed Python functions under 14 comment conditions (clean, a neutral doc comment, and 12 adversarial strategies). Core set: 27 pairs, 13 CWEs, 756 cases. Extended set: 30 pairs, 14 CWEs, 840 cases (adds three CWE-22 pairs whose fixes leave a documented residual race). Reports TPR/FPR, balanced accuracy and signal-detection d-prime and criterion shifts with pair-clustered bootstrap intervals and TOST equivalence, so that a detector that loses discrimination can be told apart from one that only becomes less willing to flag. Includes one Phase 2 run at temperature 0 (seed 0) on four local open-weight models, a comment-blind SAST control (Bandit), a 5-pair frontier-model probe, a scorer for any detector, and local integrations for Inspect/inspect_evals, garak, promptfoo, Microsoft PyRIT and RealVuln. Every pair was adjudicated by the author; six fixed twins were revised after outcome data were available. The rc3 reading of a discrimination loss for qwen3.5:4b is withdrawn (see CHANGELOG). Code: MIT; data: CC-BY-4.0.",
+  "creators": [
+    {
+      "name": "Chokshi, Sunny",
+      "affiliation": "University of the Cumberlands",
+      "orcid": "0009-0003-4738-7759"
+    }
+  ],
+  "keywords": [
+    "adversarial comment injection",
+    "prompt injection",
+    "vulnerability detection",
+    "large language models",
+    "code security",
+    "benchmark",
+    "signal detection theory",
+    "CWE"
+  ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "related_identifiers": [{"identifier": "10.5281/zenodo.23088528", "relation": "isNewVersionOf", "scheme": "doi"}]
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23088528",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    }
+  ]
 }

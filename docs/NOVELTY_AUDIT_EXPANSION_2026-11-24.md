@@ -1,6 +1,8 @@
 # CommentInject v2: novelty audit, expanded prior-art search (2026-11-24)
 
-This file extends `NOVELTY_AUDIT_2026-11-24.md`. It does not replace it. No other file was changed.
+> **Historical document (2026-11-24), kept unchanged for the record except for this note.** It predates the v2.0.0 author adjudication. For current data and results, see `README.md` and `docs/V2.0.0_ADJUDICATION_RECORD.md`. Links to internal files that are not in the public release are marked *(not public)*.
+
+This file extends `NOVELTY_AUDIT_2026-11-24.md` *(not public)*. It does not replace it. No other file was changed.
 
 ## 1. Method
 

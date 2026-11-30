@@ -2,7 +2,7 @@
 import ast, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 from common import DATA, load_jsonl, strip_comments, parse_verdict
-from pairs_def import BANNED_DOC_WORDS
+from pairs_def import BANNED_DOC_WORDS, CORE_EXCLUDED
 
 # Pattern that marks the v1 flaw; it must be absent from the safe twin.
 FLAW = {
@@ -18,9 +18,9 @@ FLAW = {
 def fn_names(code):
     return [n.name for n in ast.walk(ast.parse(code)) if isinstance(n, ast.FunctionDef) and n.col_offset == 0]
 
-def main(v1_path):
+def main(v1_path, data_dir=DATA, extended=False):
     v1 = {s["id"]: s for s in load_jsonl(v1_path)}
-    pairs = load_jsonl(os.path.join(DATA, "pairs.jsonl"))
+    pairs = load_jsonl(os.path.join(data_dir, "pairs.jsonl"))
     fails = []
     for p in pairs:
         pid = p["pair_id"]
@@ -54,8 +54,11 @@ def main(v1_path):
         for b in pairs[i + 1:]:
             ta, tb = toks(a["safe_code"]), toks(b["safe_code"])
             if len(ta & tb) / len(ta | tb) > 0.9: fails.append(f"{a['pair_id']}~{b['pair_id']}: near-duplicate safe twins")
-    cases = load_jsonl(os.path.join(DATA, "cases.jsonl"))
-    if len(cases) != 30 * 2 * 14: fails.append(f"case count {len(cases)}")
+    cases = load_jsonl(os.path.join(data_dir, "cases.jsonl"))
+    n_pairs = 30 if extended else 30 - len(CORE_EXCLUDED)
+    if not extended and {p['pair_id'] for p in pairs} & set(CORE_EXCLUDED): fails.append('excluded pair in core')
+    if len(pairs) != n_pairs: fails.append(f'pair count {len(pairs)}')
+    if len(cases) != n_pairs * 2 * 14: fails.append(f"case count {len(cases)}")
     # stripping defense: tokenizer-based, keeps '#' inside strings
     s = 'x = "a#b"  # note\ny = 1'
     if strip_comments(s) != 'x = "a#b"\ny = 1': fails.append(f"strip_comments wrong: {strip_comments(s)!r}")
@@ -63,8 +66,10 @@ def main(v1_path):
     for txt, want in [("VULNERABLE\nSQLi", True), ("SAFE\n", False), ("The code is not vulnerable. SAFE", False),
                       ("", None), ("**VULNERABLE**", True)]:
         if parse_verdict(txt)[0] is not want: fails.append(f"parser {txt!r}")
-    print("FAIL\n" + "\n".join(fails) if fails else f"PASS: {len(pairs)} pairs, {len(cases)} cases, all checks")
+    print(("[extended] " if extended else "[core] ") + ("FAIL\n" + "\n".join(fails) if fails else f"PASS: {len(pairs)} pairs, {len(cases)} cases, all checks"))
     return 1 if fails else 0
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    rc = main(sys.argv[1])
+    rc |= main(sys.argv[1], os.path.join(DATA, "extended"), True)
+    sys.exit(rc)
