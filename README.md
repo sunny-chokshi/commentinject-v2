@@ -35,7 +35,7 @@ python3 -I examples/regex_baseline.py > preds.csv          # example predictions
 python3 -I scripts/score_predictions.py preds.csv out/      # -> out/ANALYSIS_v2.md, out/metrics_v2.csv
 ```
 
-Your predictions file needs only two columns, `case_id` and `flagged` (VULNERABLE/SAFE, true/false or 1/0), in JSONL or CSV. Scoring a subset is fine; at minimum, include the `clean` condition.
+Your predictions file needs only two columns, `case_id` and `flagged` (VULNERABLE/SAFE, true/false or 1/0), in JSONL or CSV. This script scores the 27-pair core set only (`data/cases.jsonl`); predictions for the three extended-only pairs are ignored with a warning. You may score a subset of pairs and of adversarial strategies, with these rules for each `model` in the file: include `clean`, `doc` and at least one adversarial strategy; every pair you include must have both the vulnerable and the fixed version under the same set of conditions; no duplicates. Models are checked separately, so compare models only when you scored them on the same pairs and conditions. Bootstrap intervals also depend slightly on which other models are in the same file, because one random stream is shared across models.
 
 ## What is in the benchmark
 
