@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use CommentInject, please cite it as below."
 title: "CommentInject v2: matched-pair benchmark of adversarial code comments against LLM vulnerability detectors"
 type: dataset
-version: 2.0.0
+version: 2.0.1
 # Concept DOI (resolves to the latest version). The 2.0.0 version DOI is minted by the Zenodo-GitHub release and shown on the Zenodo record.
 doi: 10.5281/zenodo.24517327
-date-released: "2026-11-30"
+date-released: "2026-12-08"
 repository-code: "https://github.com/sunny-chokshi/commentinject-v2"
 authors:
   - family-names: Chokshi

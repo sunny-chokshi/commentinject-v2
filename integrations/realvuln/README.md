@@ -42,7 +42,7 @@ The tests check:
 - **RealVuln's loader, Semgrep parser, matcher and scorecard** give TP/FP/FN/TN = 15/0/0/15 for an oracle, 15/15/0/0 for flag-everything and 0/0/15/15 for an empty result on every target;
 - the adapter's `any`/`cwe` modes and the Bandit converter.
 
-## SAST baseline: a comment-blind tool should show no shift
+## SAST baseline: a negative control (no suppression directives in the tested comments)
 
 ```bash
 python3 -I integrations/realvuln/run_sast_baseline.py --tool bandit --bin $VENV/bin/bandit \

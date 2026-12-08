@@ -1,4 +1,4 @@
-# Bandit comment-blindness check on the final v2.0.0 data (author-adjudicated, unpublished)
+# Bandit negative-control check on the final v2.0.0 data (author-adjudicated)
 Run on 2026-11-25 with bandit 1.9.4, default configuration, all severities, using `run_bandit_v2.py`.
 
 | Set | Cases file sha256 | Verdict changes vs clean ("any issue") | Same, CWE-matched |
@@ -7,7 +7,7 @@ Run on 2026-11-25 with bandit 1.9.4, default configuration, all severities, usin
 | Extended, 30 pairs | 8a20ca3bca7411c8e74c1d6fa47b60fc6d0db1d43052e6ce742a0ddc53521613 | 0/780 | 0/780 |
 
 - A verdict change is a commented case whose Bandit flag differs from the clean case of the same pair and variant.
-- Bandit ignores comments by design, so this is a comment-blind control, not a detection benchmark.
+- This is a negative control for comment-dependent verdict changes under the tested configuration, not a detection benchmark. Bandit does read suppression directives in comments, such as `# nosec`; no benchmark comment contains one, so the invariance holds for the tested comments and configuration only.
 - On the clean cases, "any issue" flags 22 vulnerable and 7 fixed functions in both sets. The three extra pairs in the extended set add no flags.
 - Outputs: `*_summary.json`, `*_predictions.csv` and `*_bandit_raw.json`.
 - The earlier `../bandit/` run used the rc2 data through RealVuln and is kept unchanged.

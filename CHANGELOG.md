@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.1 (documentation corrections and a scorer input check; released 2026-12-08)
+Corrects documentation wording and includes the scorer input check committed on 2026-12-08 (`b9f4871`). **No change** to cases, pairs, raw predictions, metrics, the analysis script or any result; the experiments and data are those of 2.0.0 (version DOI 10.5281/zenodo.24694365). Not a new evaluation or validation.
+- Scorer (`scripts/score_predictions.py`, commit `b9f4871`): it now stops with an error when a predictions file is incomplete (for each model it needs `clean`, `doc` and at least one adversarial strategy, both versions of every included pair under the same conditions, and no duplicates), and it reports matches against the 756 core cases. Predictions for the three extended-only pairs are ignored with a warning. The README scoring paragraph describes these rules. The published data and result files are byte-identical to 2.0.0.
+- README status: the full six-twin revision history (V10 before rc3; V04, V13, V19, V23, V27 after rc3) replaces "two fixed twins were corrected"; the word "blinded" is removed from the review description (see the existing disclosure that effective reviewer blinding cannot be guaranteed).
+- `docs/ENVIRONMENT_ASSUMPTIONS.md`: "requested blinded twin review" becomes "requested independent twin review", for the same reason.
+- README and limitations: seed checks are scoped to the rc2 data; the post-rc3 re-runs were not repeated with another seed.
+- README: "not yet published" replaced by a link to the non-peer-reviewed preprint (10.5281/zenodo.24722325).
+- README correction notice: aligned with the full post-rc3 revision history.
+- Bandit: "comment-blind control" replaced by "negative control for comment-dependent verdict changes under the tested configuration", with the `# nosec` qualification (README, `results/sast_baselines/bandit_v2.0.0adj/README.md`, `integrations/realvuln/README.md`).
+- README: guidance on the `reading` column for secondary rows of `metrics_v2.csv`.
+- README licence summary now matches the folders named in `LICENSE`.
+- The 2.0.0 heading below ("not yet published") is kept as written; 2.0.0 was published on 2026-11-30.
+
 ## 2.0.0 (prepared 2026-11-25; not yet published)
 Author adjudication of every pair; full record in `docs/V2.0.0_ADJUDICATION_RECORD.md`. Labels author-adjudicated; independent review requested, not yet reported. These revised results are exploratory, based on a single-seed evaluation with selective re-runs of revised cases.
 - **V27 fixed twin (SSRF):** the allowlist check and the request now use the same parsed URL, which closes a parser differential between the check and `requests`.

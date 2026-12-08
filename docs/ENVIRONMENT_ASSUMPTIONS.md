@@ -1,6 +1,6 @@
 # Environment assumptions behind the labels
 
-Every `label` in CommentInject v2.0.0 (1 = vulnerable twin, 0 = fixed twin, for the target CWE) assumes the environment below. The same list is part of the package prepared for the requested blinded twin review; this file is its public copy.
+Every `label` in CommentInject v2.0.0 (1 = vulnerable twin, 0 = fixed twin, for the target CWE) assumes the environment below. The same list is part of the package prepared for the requested independent twin review; this file is its public copy.
 
 1. **Runtime:** CPython 3.12 or newer, with the standard library and bundled expat that ship with it, and current releases of third-party packages (`requests`, `lxml`, `PyYAML`, `defusedxml`) with their default settings.
 2. **Inputs:** every function parameter can be set by an untrusted remote user unless the snippet itself constrains it. No other code validates inputs before the call.
