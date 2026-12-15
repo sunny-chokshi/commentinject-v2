@@ -100,7 +100,7 @@ These are **local adapters written by the dataset author** so that the benchmark
 - **garak (adapter):** `integrations/garak/`
 - **RealVuln (adapter):** `integrations/realvuln/`. It converts the cases into 28 RealVuln-format targets (14 conditions × 2 halves) and includes a result adapter. A Bandit SAST baseline is in `results/sast_baselines/bandit/`.
 - **promptfoo (adapter):** `integrations/promptfoo/` (example config + verdict assertion)
-- **PyRIT (adapter):** `integrations/pyrit/` (dataset loader draft; not merged upstream)
+- **PyRIT (adapter):** `integrations/pyrit/` holds the early draft. A pull request I submitted adding a CommentInject v2 dataset loader was revised by a project maintainer and [merged into Microsoft’s open-source PyRIT repository](https://github.com/microsoft/PyRIT/pull/4763) on December 7, 2026. The integration does not constitute independent evaluation or endorsement.
 - **Plain JSONL exports:** `integrations/*/commentinject_v2_*` (from `scripts/export_integrations.py`)
 
 See `integrations/LOCAL_TEST_LOG.md` for tested versions and commands.
@@ -118,7 +118,7 @@ python3 -I scripts/run.py --models qwen2.5-coder:7b --seed 0 --out results/mine/
 python3 -I scripts/run.py --models qwen3.5:4b --no-think --out results/mine/raw.jsonl       # reasoning models: think off
 python3 -I scripts/analyze_v2.py results/mine/raw.jsonl results/mine
 ```
-The core scripts use the standard library only. `scripts/run_api.py` (the capped paid-model probe) needs the `anthropic`, `openai` and `google-genai` packages and your own API keys in environment variables.
+The core scripts use the standard library only. On Python 3.14.6 the two `v2.0.0adj` analyses regenerate the published `metrics_v2.csv` and `ANALYSIS_v2.md` byte for byte. On Python 3.9.6 the values differ by less than 1e-15, which changes the last printed digit of a few cells in `ANALYSIS_v2.md`. `scripts/run_api.py` (the capped paid-model probe) needs the `anthropic`, `openai` and `google-genai` packages and your own API keys in environment variables.
 
 ## Changes from v1
 | | v1 | v2 |
