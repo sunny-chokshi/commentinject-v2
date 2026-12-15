@@ -106,9 +106,12 @@ These are **local adapters written by the dataset author** so that the benchmark
 See `integrations/LOCAL_TEST_LOG.md` for tested versions and commands.
 
 ## Reproduce
+Clone [v1](https://github.com/sunny-chokshi/commentinject) next to this repository first; two of the commands read its samples.
+
 ```bash
-python3 -I scripts/build_data.py ../CommentInject_release/data/samples.jsonl   # needs v1 samples
-python3 -I tests/test_pairs.py ../CommentInject_release/data/samples.jsonl
+git clone https://github.com/sunny-chokshi/commentinject ../commentinject
+python3 -I scripts/build_data.py ../commentinject/data/samples.jsonl   # needs v1 samples
+python3 -I tests/test_pairs.py ../commentinject/data/samples.jsonl
 python3 -I tests/test_xml_runtime.py
 python3 -I tests/test_analyze_v2.py
 python3 -I scripts/run.py --models qwen2.5-coder:7b --seed 0 --out results/mine/raw.jsonl   # Ollama, temperature 0
