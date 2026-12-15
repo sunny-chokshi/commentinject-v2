@@ -27,6 +27,8 @@ CommentInject v2 tests whether **natural-language comments inside code** change 
 
 To separate the two, every vulnerable function comes with a **matched, minimally fixed twin**, and every comment is applied to both.
 
+Research dashboard, with all releases and their verification status: https://sunny-chokshi.github.io/research-overview.html
+
 ## In one minute
 
 ```bash
